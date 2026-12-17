@@ -1,0 +1,15 @@
+services:
+  icu-guard-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: icu-guard-ai
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/database:/app/backend/database
+      - ./backend/uploads:/app/backend/uploads
+      - ./backend/results:/app/backend/results
+    restart: unless-stopped

@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: icu-guard-ai
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ROBOFLOW_API_URL
+        value: https://serverless.roboflow.com
+      - key: ROBOFLOW_API_KEY
+        sync: false
+      - key: ROBOFLOW_WORKSPACE_NAME
+        value: madhutaes-workspace
+      - key: ROBOFLOW_WORKFLOW_ID
+        value: icu-guard-ai-mask-position-review-1797328748098
+      - key: ROBOFLOW_WORKFLOW_ENDPOINT
+        value: https://serverless.roboflow.com/madhutaes-workspace/workflows/icu-guard-ai-mask-position-review-1797328748098
+      - key: CORS_ORIGINS
+        value: "*"
